@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { Field } from "@/components/auth/Field";
-import { SocialButtons } from "@/components/auth/SocialButtons";
+
 import { ResendConfirmation } from "@/components/auth/ResendConfirmation";
 import { supabase } from "@/integrations/supabase/client";
 import { loginSchema, toFieldErrors, type FieldErrors } from "@/lib/auth-schemas";
@@ -70,7 +70,7 @@ function LoginPage() {
       subtitle="Sign in to pick up where you left off."
       footer={<>New here? <Link to="/register" className="font-medium text-primary-glow hover:underline">Create an account</Link></>}
     >
-      <SocialButtons onSignedIn={goNext} />
+     
       <form className="space-y-4" onSubmit={onSubmit} noValidate>
         <Field id="email" label="Email" type="email" autoComplete="email" placeholder="you@college.edu" error={errors.email} value={email} onChange={(event) => setEmail(event.target.value)} />
         <Field id="password" label="Password" type="password" autoComplete="current-password" error={errors.password} />
