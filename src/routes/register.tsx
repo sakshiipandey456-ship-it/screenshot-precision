@@ -4,7 +4,7 @@ import { Loader2, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { Field } from "@/components/auth/Field";
-import { SocialButtons } from "@/components/auth/SocialButtons";
+
 import { ResendConfirmation } from "@/components/auth/ResendConfirmation";
 import { supabase } from "@/integrations/supabase/client";
 import { registerSchema, toFieldErrors, type FieldErrors } from "@/lib/auth-schemas";
@@ -79,7 +79,7 @@ function RegisterPage() {
       subtitle="Free for students. Takes less than a minute."
       footer={<>Already have an account? <Link to="/login" className="font-medium text-primary-glow hover:underline">Sign in</Link></>}
     >
-      <SocialButtons onSignedIn={() => navigate({ to: "/dashboard", replace: true })} />
+      
       <form className="space-y-4" onSubmit={onSubmit} noValidate>
         <Field id="name" label="Full name" autoComplete="name" placeholder="Your name" error={errors.name} />
         <Field id="email" label="Email" type="email" autoComplete="email" placeholder="you@college.edu" error={errors.email} />
